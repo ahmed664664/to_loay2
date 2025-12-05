@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Village NIRD — Plateforme pédagogique</title>
+
+    <style>
+      :root {
+        --bg: #071026;
+        --accent: #00e6ff;
+      }
+      html,
+      body {
+        margin: 0;
+        font-family: Inter, Arial;
+        background: linear-gradient(180deg, #02040b, var(--bg));
+        color: #e6f7ff;
+      }
+
+      /* header */
+      .header {
+        position: fixed;
+        top: 12px;
+        left: 12px;
+        right: 12px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .brand {
+        background: rgba(255, 255, 255, 0.06);
+        padding: 10px 14px;
+        border-radius: 10px;
+        font-weight: 700;
+        color: var(--accent);
+      }
+
+      /* main layout */
+      .container {
+        margin-top: 90px;
+        padding: 20px;
+        display: grid;
+        grid-template-columns: 1fr 380px;
+        gap: 20px;
+      }
+      @media (max-width: 900px) {
+        .container {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* content blocks */
+      .resource {
+        background: rgba(255, 255, 255, 0.04);
+        padding: 14px;
+        border-radius: 10px;
+        margin-bottom: 14px;
+      }
+      .resource h3 {
+        margin: 0 0 6px;
+      }
+      .hint {
+        font-size: 13px;
+        opacity: 0.85;
+      }
+
+      /* sidebar */
+      .sidebar {
+        background: rgba(255, 255, 255, 0.04);
+        padding: 14px;
+        border-radius: 10px;
+      }
+      .tip {
+        background: rgba(255, 255, 255, 0.06);
+        padding: 8px;
+        border-radius: 8px;
+        font-size: 14px;
+        margin-bottom: 8px;
+      }
+
+      /* Scroll animation */
+      .scroll-zone {
+        height: 150vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      @keyframes slideFromLeft {
+        from {
+          opacity: 0;
+          transform: translateX(-120px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+      .scroll-img {
+        width: 240px;
+        animation: slideFromLeft 1s ease-out forwards;
+        animation-timeline: scrollAnim;
+        animation-range: entry 0% cover 40%;
+      }
+
+      /* Students */
+      .student {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 10px;
+        margin: 10px 0;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: 0.2s;
+        border: 1px solid transparent;
+      }
+
+      .student:hover {
+        border: 1px solid var(--accent);
+        background: rgba(0, 230, 255, 0.08);
+      }
+
+      .student-name {
+        font-weight: 600;
+        color: #7dd3fc;
+      }
+
+      .competences {
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        padding-left: 18px;
+        transition: max-height 0.4s ease, opacity 0.4s ease;
+      }
+
+      .student:hover .competences {
+        max-height: 200px;
+        opacity: 1;
+      }
+
+      .competences li {
+        font-size: 14px;
+        padding: 3px 0;
+        color: #e6f7ff;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="header">
+      <div class="brand">Village Numérique Résistant — Nuit de l'Info 2025</div>
+    </div>
+
+    <div class="container">
+      <div class="content">
+        <!-- YOUR ORIGINAL CONTENT KEPT EXACTLY THE SAME -->
+        <h2>
+          Comment rendre un établissement scolaire plus résistant aux Big Tech
+        </h2>
+
+        <div class="resource">
+          <h3>Systèmes d'exploitation propriétaires (Windows)</h3>
+          <p>Fin du support, mises à jour imposées, dépendance aux licences.</p>
+          <span class="hint"
+            >Astuce NIRD : Migrer progressivement vers GNU/Linux.</span
+          >
+
+          <div class="nird-info">
+            <h2>⚠️ Les limites des systèmes d’exploitation propriétaires</h2>
+
+            <div class="scroll-zone">
+              <img
+                class="scroll-img"
+                src="img/systeme_exploitation.jfif"
+                style="width: 400px"
+              />
+            </div>
+
+            <h3>🔹 Fin de support & risques</h3>
+            <p>Windows 10 fin de support après 14 octobre 2025.</p>
+            <ul>
+              <li>Vulnérabilités</li>
+              <li>Incompatibilités</li>
+              <li>Perte de conformité</li>
+            </ul>
+
+            <h3>🔹 Obsolescence & coûts</h3>
+            <p>Windows pousse au renouvellement du matériel.</p>
+
+            <h2>🌱 Pourquoi migrer vers GNU/Linux</h2>
+            <img
+              src="img/limit_windows.png"
+              style="display: block; margin: 0 auto; max-width: 400px"
+            />
+
+            <h3>Indépendance</h3>
+            <p>Fonctionne sur matériel ancien.</p>
+          </div>
+        </div>
+
+        <div class="resource">
+          <h3>Stockage hors-UE & Cloud propriétaire</h3>
+          <p>Données sous juridictions étrangères.</p>
+          <span class="hint">Astuce : Favoriser l'auto-hébergement.</span>
+        </div>
+
+        <div class="resource">
+          <h3>Écosystèmes fermés</h3>
+          <p>Dépendance aux abonnements.</p>
+        </div>
+
+        <div class="resource">
+          <h3>Services centralisés</h3>
+          <p>Dépendance aux plateformes tierces.</p>
+        </div>
+
+        <div class="resource">
+          <h3>Obsolescence matérielle</h3>
+          <p>Renouvellement forcé.</p>
+        </div>
+
+        <div class="resource">
+          <h3>Réseaux sociaux dominants</h3>
+          <p>Exploitation des données.</p>
+        </div>
+      </div>
+
+      <!-- ⭐ FULL SIDEBAR ADDED WITHOUT REMOVING ANYTHING ⭐ -->
+      <aside class="sidebar">
+        <h3 style="margin-top: 25px">Équipe Étudiante</h3>
+
+        <!-- FULL MEMBER LIST -->
+        <div class="student">
+          <div class="student-name">Ahmed Bouafif</div>
+          <ul class="competences">
+            <li>Développement</li>
+            <li>Scripts</li>
+          </ul>
+        </div>
+        <div class="student">
+          <div class="student-name">Zayd Jaballi</div>
+          <ul class="competences">
+            <li>Front-End</li>
+            <li>UI Design</li>
+          </ul>
+        </div>
+        <div class="student">
+          <div class="student-name">Ghassen Trabelsi</div>
+          <ul class="competences">
+            <li>Linux</li>
+            <li>Sécurité</li>
+          </ul>
+        </div>
+        <div class="student">
+          <div class="student-name">Fatma Il haj Ayach</div>
+          <ul class="competences">
+            <li>UI/UX</li>
+            <li>Storyboard</li>
+          </ul>
+        </div>
+        <div class="student">
+          <div class="student-name">Lina Zoukar</div>
+          <ul class="competences">
+            <li>Communication</li>
+            <li>Rédaction</li>
+          </ul>
+        </div>
+        <div class="student">
+          <div class="student-name">Wathah Aziz</div>
+          <ul class="competences">
+            <li>Back-end</li>
+            <li>Optimisation</li>
+          </ul>
+        </div>
+        <div class="student">
+          <div class="student-name">Azza Bouzir</div>
+          <ul class="competences">
+            <li>Organisation</li>
+            <li>Testing</li>
+          </ul>
+        </div>
+        <div class="student">
+          <div class="student-name">Mouhamed Abd Allah Goulli</div>
+          <ul class="competences">
+            <li>Déploiement</li>
+            <li>Serveurs</li>
+          </ul>
+        </div>
+        <div class="student">
+          <div class="student-name">Adem Harrabi</div>
+          <ul class="competences">
+            <li>Maquettage</li>
+            <li>Front-End</li>
+          </ul>
+        </div>
+        <div class="student">
+          <div class="student-name">Louay Bouzaabiya</div>
+          <ul class="competences">
+            <li>Réseaux</li>
+            <li>Monitoring</li>
+          </ul>
+        </div>
+        <div class="student">
+          <div class="student-name">Ahmed Mahmoudi</div>
+          <ul class="competences">
+            <li>Design</li>
+            <li>Outils graphiques</li>
+          </ul>
+        </div>
+        <div class="student">
+          <div class="student-name">Mariem Toumi</div>
+          <ul class="competences">
+            <li>Documentation</li>
+            <li>Analyse</li>
+          </ul>
+        </div>
+        <div class="student">
+          <div class="student-name">Roua Bin Razough</div>
+          <ul class="competences">
+            <li>Gestion</li>
+            <li>Coordination</li>
+          </ul>
+        </div>
+        <div class="student">
+          <div class="student-name">Liyes Saoudi</div>
+          <ul class="competences">
+            <li>Back-End</li>
+            <li>API</li>
+          </ul>
+        </div>
+        <div class="student">
+          <div class="student-name">Rayen Bouabidi</div>
+          <ul class="competences">
+            <li>DevOps</li>
+            <li>Linux</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </body>
+</html>
